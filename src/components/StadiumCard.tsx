@@ -19,7 +19,7 @@ export function StadiumCard({
 
   return (
     <article
-      className="card-lift"
+      className="card-lift tilt"
       style={{
         position: "relative",
         borderRadius: "var(--radius-md)",

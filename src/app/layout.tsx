@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Celebration } from "@/components/Celebration";
+import { Motion } from "@/components/Motion";
 import { baseMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Aller au contenu
         </a>
+        <div className="scroll-progress" aria-hidden="true" />
         <SiteHeader />
         <main id="contenu" className="page-bottom-space">
           {children}
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <BottomNav />
         <Celebration />
+        <Motion />
         {site.analytics.plausibleDomain ? (
           <Script
             defer

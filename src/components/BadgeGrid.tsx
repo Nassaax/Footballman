@@ -7,7 +7,7 @@ export function BadgeGrid({ badges }: { badges: Badge[] }) {
       Number(b.unlocked) - Number(a.unlocked) || b.current / b.target - a.current / a.target,
   );
   return (
-    <ul className="badge-grid">
+    <ul className="badge-grid" data-stagger="">
       {sorted.map((b) => (
         <li key={b.id} className={b.unlocked ? "badge-tile is-on" : "badge-tile"}>
           <span className="badge-medal" aria-hidden="true">{b.unlocked ? "★" : "☆"}</span>
