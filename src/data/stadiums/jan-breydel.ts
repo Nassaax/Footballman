@@ -47,6 +47,7 @@ const stadium: Stadium = {
     train:
       "Bruges est très bien reliée par le rail. Le stade se trouve en périphérie ouest, à environ 4 kilomètres de la gare : comptez une correspondance en bus, ou un vélo partagé loué directement à la gare.",
     station: "Bruges (Brugge), puis bus 30 ou 3 — environ 4 km du stade",
+    stationShort: "Bruges, puis bus 30 ou 3 · 4 km",
     transit:
       "Le bus 30 relie la gare et le centre à l'arrêt « Sint-Andries Kerk », à moins de 5 minutes à pied du stade : toutes les 10 minutes en semaine et le samedi, tous les quarts d'heure le dimanche. Les supporters visiteurs empruntent plutôt le bus 3 depuis la gare jusqu'à « Sint-Michiels Vogelzang », à une dizaine de minutes à pied.",
     car:
@@ -68,7 +69,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "Deux avant-matchs possibles dans la même ville : le centre historique de Bruges, à distance, et les abords immédiats du stade, plus fonctionnels.",
     places: [],
-    timing: v("Prévoir 2 h si vous partez du centre de Bruges : le trajet et les contrôles s'additionnent.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("Prévoir 2 h si vous partez du centre de Bruges : le trajet et les contrôles s'additionnent.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "2 h depuis le centre de Bruges"),
   },
   afterMatch: {
     intro: "La sortie est plus fluide que dans les stades urbains, mais le retour vers la gare de Bruges concentre le flux.",

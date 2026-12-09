@@ -43,6 +43,7 @@ const stadium: Stadium = {
     source: viaSearch("Royal Antwerp FC — Bosuilstadion", "https://www.royalantwerpfc.be/club/bosuilstadion"),
     train: "Anvers-Central est le point d'entrée logique ; le stade se trouve à Deurne, hors du centre, avec une correspondance en tram.",
     station: "Anvers-Central (Antwerpen-Centraal), puis tram 5",
+    stationShort: "Anvers-Central, puis tram 5",
     transit:
       "Le tram 5 est la liaison de référence : arrêts « Deurne - Antwerp Stadion » et « Deurne - Hermans », et 20 minutes jusqu'au centre-ville. Le bus 19 s'arrête à « Deurne - Bosuilplein ». En replis : tram 10 à Venneborgplein (10 min à pied), tram 8 à Wim Saerensplein (12 à 15 min), tram 15 à Bischoppenhoflaan (15 min), bus 40 à Venneborgplein.",
     car:
@@ -64,7 +65,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "L'avant-match du Bosuil est un avant-match de quartier : cafés de Deurne, trottoirs, et un flux qui monte lentement. Le centre d'Anvers offre une alternative plus urbaine, à distance.",
     places: [],
-    timing: v("1 h 30 avant le coup d'envoi, avec le trajet depuis le centre compté séparément.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("1 h 30 avant le coup d'envoi, avec le trajet depuis le centre compté séparément.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 30 avant, trajet non compris"),
   },
   afterMatch: {
     intro: "La sortie se fait par des rues étroites vers les arrêts de tram : c'est lent, mais le quartier reste vivant.",

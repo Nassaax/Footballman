@@ -43,6 +43,7 @@ const stadium: Stadium = {
     train:
       "Aucune liaison ferroviaire directe : depuis la halte de Westerlo, il reste environ 3 kilomètres jusqu'au stade, à faire en bus ou en taxi.",
     station: "Westerlo, à environ 3 km du stade",
+    stationShort: "Westerlo · 3 km du stade",
     transit:
       "Le stade est sur la De Merodedreef, à environ 1,8 kilomètre à l'est du centre de Westerlo. Plusieurs arrêts de bus jalonnent l'axe, et la marche depuis le centre prend moins d'un quart d'heure.",
     car: "La voiture est ici le moyen de transport principal, ce qui est rare dans le championnat. Mais le stade ne dispose que d'un seul parking sur site : la capacité est limitée.",
@@ -58,7 +59,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.kvcwesterlo.be") },
   rules: defaultRules(),
-  beforeMatch: { intro: "L'avant-match se passe dans les cafés du village, à quelques minutes du stade. C'est simple, et c'est le charme de l'endroit.", places: [], timing: v("1 h avant le coup d'envoi suffit largement.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "L'avant-match se passe dans les cafés du village, à quelques minutes du stade. C'est simple, et c'est le charme de l'endroit.", places: [], timing: v("1 h avant le coup d'envoi suffit largement.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h avant") },
   afterMatch: { intro: "Sortie rapide, mais retour en transports en commun compliqué en soirée.", tips: ["Prévoir votre retour avant de venir si vous n'êtes pas en voiture.", "Les cafés du village restent ouverts après la rencontre."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Le nom du stade veut dire « la petite cuve »", body: "Het Kuipje est un clin d'œil au surnom du stade de Feyenoord, De Kuip (la cuve). Westerlo, avec 8 000 places, assume le diminutif.", source: WIKI, socialReady: true },

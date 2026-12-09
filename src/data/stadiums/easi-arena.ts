@@ -49,7 +49,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.raal.be"), conditions: tbc<string[]>("Forte demande relative à la capacité : réservation anticipée vivement conseillée. Modalités à confirmer.") },
   rules: defaultRules(),
-  beforeMatch: { intro: "L'avant-match se vit dans les cafés du quartier et du centre de La Louvière, avec une ambiance de bassin populaire.", places: [], timing: v("1 h 15 avant le coup d'envoi pour absorber les files d'une petite enceinte.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "L'avant-match se vit dans les cafés du quartier et du centre de La Louvière, avec une ambiance de bassin populaire.", places: [], timing: v("1 h 15 avant le coup d'envoi pour absorber les files d'une petite enceinte.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 15 avant") },
   afterMatch: { intro: "Sortie rapide côté stade, retour ferroviaire à vérifier en soirée.", tips: ["Vérifier les derniers trains wallons : les fréquences tombent tôt.", "Le centre de La Louvière reste actif après les matchs à forte affluence."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Un club reconstruit par son public", body: "La RAAL est remontée depuis les séries inférieures avec des affluences que certains clubs de première division n'atteignent pas. Chiffres exacts à confirmer.", socialReady: true },

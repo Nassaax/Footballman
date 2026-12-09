@@ -50,6 +50,7 @@ const stadium: Stadium = {
     source: viaSearch("RSC Anderlecht — informations jour de match", "https://www.rsca.be/en/faqs/matchday-info"),
     train: "Bruxelles-Midi puis métro ligne 5 : c'est l'itinéraire le plus fiable pour venir de province.",
     station: "Bruxelles-Midi, puis métro ligne 5 jusqu'à Saint-Guidon",
+    stationShort: "Bruxelles-Midi, puis métro 5",
     transit:
       "Métro ligne 5, station Saint-Guidon (Sint-Guido) : environ 5 minutes à pied du stade. Les bus 46, 116, 118 et 810 desservent également le quartier. C'est le point fort du Lotto Park : on y vient sans voiture.",
     car: "Déconseillée en approche directe. Le stade est enclavé dans un tissu résidentiel dense. La solution recommandée est le parking relais Ceria-Coovi (avenue Josse Leemans 110), puis le métro jusqu'à Saint-Guidon.",
@@ -69,7 +70,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "L'avant-match se vit dans le parc Astrid et les cafés des rues adjacentes. Contrairement à beaucoup de stades belges, tout est accessible à pied.",
     places: [],
-    timing: v("1 h 30 avant le coup d'envoi permet de profiter du parc sans stress aux contrôles.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("1 h 30 avant le coup d'envoi permet de profiter du parc sans stress aux contrôles.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 30 avant"),
   },
   afterMatch: {
     intro: "La sortie se fait vers le métro, qui absorbe l'essentiel du flux — avec des quais très chargés dans les 20 premières minutes.",

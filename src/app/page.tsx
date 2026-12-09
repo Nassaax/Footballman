@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getClubCards, getStadiums } from "@/lib/content";
+import { getClubCards, getPassportStadiums, getStadiums } from "@/lib/content";
+import { PassportTeaser } from "@/components/PassportTeaser";
 import { StadiumCard } from "@/components/StadiumCard";
 import { StadiumVisual } from "@/components/StadiumVisual";
 import { SectionHeading } from "@/components/Section";
@@ -87,6 +88,11 @@ export default function HomePage() {
         </dl>
       </section>
 
+      {/* ------------------------------------------------------ PASSEPORT */}
+      <section className="shell" style={{ paddingBottom: "3rem" }}>
+        <PassportTeaser all={getPassportStadiums()} />
+      </section>
+
       {/* -------------------------------------------------------- LES STADES */}
       <section className="section hairline" id="mon-club">
         <div className="shell">
@@ -163,7 +169,10 @@ export default function HomePage() {
             lede="Huit étapes, dans l'ordre. C'est tout ce qu'il faut savoir pour que la journée se passe bien."
           />
 
+          {/* Deux colonnes dès que la place le permet : en une seule, ces huit
+              étapes font un mur de texte qu'on ne lit pas jusqu'au bout. */}
           <ol
+            className="steps"
             style={{
               marginTop: "2.5rem",
               display: "grid",

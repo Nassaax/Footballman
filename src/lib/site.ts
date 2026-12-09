@@ -30,6 +30,6 @@ export const nav = [
   { href: "/", label: "Accueil", icon: "home" },
   { href: "/stades", label: "Stades", icon: "stadium" },
   { href: "/carte", label: "Carte", icon: "map" },
-  { href: "/favoris", label: "Favoris", icon: "heart" },
+  { href: "/passeport", label: "Passeport", icon: "stamp" },
   { href: "/recherche", label: "Recherche", icon: "search" },
 ] as const;

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Club, Stadium } from "@/data/types";
 import { StadiumImage } from "./StadiumVisual";
 import { FavoriteButton } from "./FavoriteButton";
+import { VisitedMark } from "./VisitedMark";
 import { formatNumber, isVerified } from "@/lib/format";
 
 /** Carte éditoriale d'un club / stade. `size` module la présence dans la grille. */
@@ -18,6 +19,7 @@ export function StadiumCard({
 
   return (
     <article
+      className="card-lift"
       style={{
         position: "relative",
         borderRadius: "var(--radius-md)",
@@ -65,6 +67,10 @@ export function StadiumCard({
           <p style={{ fontSize: "0.875rem", opacity: 0.9, marginTop: "0.25rem" }}>{club.name}</p>
         </div>
       </Link>
+
+      <div style={{ position: "absolute", top: "0.75rem", left: "0.75rem", pointerEvents: "none" }}>
+        <VisitedMark stadiumId={stadium.id} />
+      </div>
 
       <div style={{ position: "absolute", top: "0.75rem", right: "0.75rem" }}>
         <FavoriteButton id={club.id} label={club.name} compact />

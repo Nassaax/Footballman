@@ -46,6 +46,7 @@ const stadium: Stadium = {
     train:
       "Courtrai est un nœud ferroviaire de Flandre occidentale, bien relié à Gand, Bruges et Lille. Le stade est au nord-ouest du centre, à environ 15 minutes à pied de la gare.",
     station: "Courtrai (Kortrijk), à environ 15 minutes à pied",
+    stationShort: "Courtrai · 15 min à pied",
     walk: "Environ 15 minutes depuis la gare de Courtrai.",
     transit:
       "Bus 4 (direction Heule), 40 (Menen) ou 61 (Ardooie) : descendez à « Kortrijk Stadion » avec la ligne 4, ou à « Kortrijk Meensepoort » avec les lignes 40 et 61. Le trajet ne prend que 5 à 8 minutes, et la ligne 4 est la meilleure option les jours de match.",
@@ -66,7 +67,7 @@ const stadium: Stadium = {
     ),
   },
   rules: defaultRules(),
-  beforeMatch: { intro: "Courtrai a un centre-ville agréable et compact : l'avant-match s'y organise facilement avant de rejoindre le stade.", places: [], timing: v("1 h avant le coup d'envoi suffit dans un stade de cette taille.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "Courtrai a un centre-ville agréable et compact : l'avant-match s'y organise facilement avant de rejoindre le stade.", places: [], timing: v("1 h avant le coup d'envoi suffit dans un stade de cette taille.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h avant") },
   afterMatch: { intro: "Sortie rapide : c'est l'un des avantages des petites enceintes.", tips: ["Retour vers la gare sans difficulté particulière.", "Le centre reste ouvert en soirée.", "Vérifier les liaisons vers Lille si vous venez de France."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Le stade est nommé d'après une bataille de 1302", body: "La bataille des Éperons d'or (Guldensporenslag) s'est déroulée à Courtrai le 11 juillet 1302. La date est devenue la fête de la Communauté flamande.", source: WIKI, socialReady: true },

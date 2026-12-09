@@ -48,6 +48,7 @@ const stadium: Stadium = {
     train:
       "Malines est sur l'axe Bruxelles-Anvers, l'un des mieux desservis du pays. Descendez de préférence à Mechelen-Nekkerspoel : le stade est à environ un kilomètre à pied, contre une dizaine de minutes à vélo depuis la gare principale.",
     station: "Mechelen-Nekkerspoel (environ 1 km à pied) ou Malines centre",
+    stationShort: "Mechelen-Nekkerspoel · 1 km à pied",
     transit: "Réseau De Lijn depuis la gare et le centre. Lignes exactes à confirmer auprès de De Lijn.",
     car:
       "Accès autoroutier simple, mais le quartier se ferme avant la rencontre : le Kerkhoflei et la Kleine Nieuwedijkstraat côté Caputsteenweg sont barrés dès 1 h 30 avant le coup d'envoi. Le club organise du stationnement gratuit avec navettes.",
@@ -65,7 +66,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.kvmechelen.be") },
   rules: defaultRules(),
-  beforeMatch: { intro: "Le centre de Malines, l'un des plus beaux de Flandre, sert d'avant-match. Grand-Place puis marche vers le stade.", places: [], timing: v("1 h 15 à 1 h 30 avant le coup d'envoi suffisent depuis le centre.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "Le centre de Malines, l'un des plus beaux de Flandre, sert d'avant-match. Grand-Place puis marche vers le stade.", places: [], timing: v("1 h 15 à 1 h 30 avant le coup d'envoi suffisent depuis le centre.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 15 à 1 h 30 avant") },
   afterMatch: { intro: "Retour à pied vers le centre et la gare : c'est l'un des après-matchs les plus simples du championnat.", tips: ["Le centre-ville reste animé après la rencontre.", "La gare est proche : pas besoin de partir avant la fin.", "Vérifier tout de même le dernier train vers Bruxelles ou Anvers."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Le nom du stade signifie « derrière la caserne »", body: "Achter de Kazerne désigne littéralement l'emplacement historique du terrain, derrière une caserne militaire de Malines.", source: WIKI, socialReady: true },

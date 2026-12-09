@@ -34,6 +34,21 @@
 
 :root {
   color-scheme: light;
+
+  /*
+   * Hauteur du chrome collant (en-tête + sommaire de fiche). Les ancres s'en
+   * servent comme marge de défilement : sans cela, cliquer « Tribunes » place
+   * le titre sous les barres fixes, et le lecteur atterrit au milieu d'un
+   * paragraphe sans savoir où il est.
+   */
+  --header-h: 64px;
+  --subnav-h: 46px;
+  --sticky-offset: calc(var(--header-h) + var(--subnav-h));
+}
+
+/* Toute cible d'ancre dégage le chrome collant, plus une respiration. */
+[id] {
+  scroll-margin-top: calc(var(--sticky-offset) + 1.25rem);
 }
 
 /* Repli sans JavaScript : le script anti-flash pose ensuite data-theme. */
@@ -497,6 +512,205 @@ a:hover > div > .stadium-visual {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
+/* ------------------------------------------------- l'essentiel (fiche stade) */
+
+.essentials {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 620px) {
+  .essentials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .essentials {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.essential {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1.125rem 2.5rem 1.125rem 1.125rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.2s,
+    transform 0.25s var(--ease-out-soft);
+}
+
+.essential:hover {
+  border-color: var(--color-text);
+  transform: translateY(-2px);
+}
+
+.essential:active {
+  transform: translateY(0);
+}
+
+.essential-label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.essential-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  /* La valeur complète vit dans sa section : ici on donne le coup d'œil. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.essential-tbc {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.essential-hint {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.essential-arrow {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.125rem;
+  color: var(--color-muted);
+  transition:
+    transform 0.25s var(--ease-out-soft),
+    color 0.2s;
+}
+
+.essential:hover .essential-arrow {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+/* Fiche d'identité : trois valeurs d'une ligne, en bandeau plutôt qu'en
+   trois cartes qui mangeaient un écran. */
+.identity {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 700px) {
+  /* Trois parts égales, et `minmax(0, …)` pour qu'un libellé de source long
+     ne vole pas la largeur de l'adresse — sinon elle se casse mot par mot. */
+  .identity {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.id-value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.id-tbc {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.id-source,
+.id-link {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.id-link {
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------- barre de filtres (index) */
+
+/*
+ * Les filtres restent accessibles pendant qu'on parcourt les dix-huit cartes :
+ * sans cela il faut remonter en haut de page pour changer de région.
+ * Les marges négatives font déborder le fond jusqu'aux bords du `shell`.
+ */
+.filter-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  margin-inline: calc(var(--spacing-gutter) * -1);
+  padding: 0.75rem var(--spacing-gutter);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+@media (min-width: 768px) {
+  .filter-bar {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+}
+
+.filter-bar[data-stuck="true"] {
+  border-bottom-color: var(--color-line);
+}
+
+/* ------------------------------------------- première visite : les étapes */
+
+@media (min-width: 800px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ------------------------------------------------------- relief des cartes */
+
+.card-lift {
+  transition:
+    transform 0.3s var(--ease-out-soft),
+    box-shadow 0.3s var(--ease-out-soft);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.3);
+}
+
+/* ------------------------------------------- progression de lecture (fiche) */
+
+.read-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 0.1s linear;
+}
+
 /* Sélecteur de fichier : le contrôle natif détonne avec le reste. */
 .file-field {
   width: 100%;
@@ -525,4 +739,274 @@ a:hover > div > .stadium-visual {
 
 .file-field:hover {
   border-color: var(--color-text);
+}
+
+/* ==========================================================================
+   Passeport des stades
+   Le seul endroit du site où l'on s'autorise du spectacle : un tampon qui
+   tombe, des confettis aux couleurs du club. Tout le reste reste sobre, et
+   tout ce qui bouge ici s'éteint sous « réduire les animations ».
+   ========================================================================== */
+
+/* ----------------------------------------------------- bouton du hero */
+
+.stamp-btn {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 6px 22px -8px color-mix(in srgb, var(--color-accent) 80%, transparent);
+}
+.stamp-btn:hover { background: color-mix(in srgb, var(--color-accent) 86%, #000); }
+.stamp-btn:disabled { opacity: 0.6; cursor: default; }
+.stamp-btn:not(.is-stamped):not(:disabled) { animation: stamp-invite 2.8s var(--ease-out-soft) 1.2s 2; }
+.stamp-btn.is-stamped {
+  background: color-mix(in srgb, #fff 14%, transparent);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+
+/* Deux pulsations à l'arrivée, puis plus rien : une invitation, pas une alarme. */
+@keyframes stamp-invite {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--color-accent) 0%, transparent); }
+}
+
+.stamp-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 15rem;
+  padding: 0.375rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.45);
+  display: grid;
+  animation: rise 0.25s var(--ease-out-soft) both;
+}
+.stamp-menu button,
+.stamp-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.stamp-menu button:hover,
+.stamp-menu a:hover { background: var(--color-surface-2); }
+.stamp-menu .danger { color: var(--color-accent); }
+.stamp-menu .dot { width: 12px; height: 12px; border-radius: 999px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+
+/* ------------------------------------------------------- célébration */
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, #050607 62%, transparent);
+  backdrop-filter: blur(5px);
+  animation: fade-in 0.2s ease-out both;
+  overflow-y: auto;
+}
+.celebration-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.celebration-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  width: min(100%, 26rem);
+}
+.stamp-slam {
+  position: relative;
+  z-index: 3;
+  margin-bottom: -2.75rem;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+  animation: stamp-slam 0.62s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.stamp-slam svg { background: color-mix(in srgb, var(--color-surface) 94%, transparent); border-radius: 999px; }
+.celebration-card {
+  width: 100%;
+  padding: 3.5rem 1.5rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+  text-align: left;
+  animation: rise 0.45s var(--ease-out-soft) 0.28s both;
+}
+.celebration-progress { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.celebration-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--color-surface-2); overflow: hidden; }
+.celebration-bar span { display: block; height: 100%; border-radius: inherit; transform-origin: left; animation: bar-fill 0.9s var(--ease-out-soft) 0.45s both; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stamp-slam {
+  0% { opacity: 0; transform: translateY(-30px) scale(2.3) rotate(-18deg); }
+  55% { opacity: 1; transform: translateY(0) scale(0.9) rotate(2deg); }
+  72% { transform: scale(1.05) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes bar-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.badge-pop {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-gold) 13%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+  animation: badge-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes badge-pop {
+  from { opacity: 0; transform: scale(0.85) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.badge-medal {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* -------------------------------------------------------- page passeport */
+
+.passport-head {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  justify-items: start;
+}
+@media (min-width: 720px) {
+  .passport-head { grid-template-columns: auto 1fr; gap: 3rem; }
+}
+.passport-stats { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 1.25rem; }
+.passport-stats dt { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+.passport-stats dd { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.passport-stats dd span { font-size: 1rem; color: var(--color-muted); font-weight: 700; }
+
+.progress-ring { position: relative; flex-shrink: 0; }
+.progress-ring svg circle:last-child { transition: stroke-dashoffset 0.1s linear; }
+.progress-ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.05; }
+
+.next-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  transition: border-color 0.2s, transform 0.25s var(--ease-out-soft);
+}
+.next-card:hover { border-color: var(--color-text); transform: translateY(-2px); }
+.next-card > div:nth-child(2) { flex: 1; }
+.next-card:hover .essential-arrow { transform: translateX(4px); }
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1.75rem 1rem;
+  margin-top: 1.5rem;
+}
+.stamp-tile { display: grid; justify-items: center; gap: 0.375rem; text-align: center; color: var(--color-muted); }
+.stamp-tile.is-on { color: var(--color-text); }
+.stamp-link { display: block; border-radius: 999px; transition: transform 0.3s var(--ease-out-soft); }
+.stamp-link:hover { transform: scale(1.06) rotate(-2deg); }
+.stamp-caption { font-size: 0.8125rem; font-weight: 600; }
+.stamp-date input {
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  padding: 0.125rem 0.25rem;
+  text-align: center;
+}
+.stamp-date input:hover,
+.stamp-date input:focus { border-color: var(--color-line); color: var(--color-text); }
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.badge-tile {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.badge-tile:not(.is-on) .badge-medal { background: var(--color-surface-2); color: var(--color-muted); }
+.badge-tile.is-on { border-color: color-mix(in srgb, var(--color-gold) 45%, var(--color-line)); }
+.badge-bar { position: relative; display: flex; align-items: center; gap: 0.5rem; margin-top: 0.625rem; }
+.badge-bar::before { content: ""; position: absolute; left: 0; right: 3rem; height: 6px; border-radius: 999px; background: var(--color-surface-2); }
+.badge-bar span { position: relative; display: block; height: 6px; border-radius: 999px; background: var(--color-accent); max-width: calc(100% - 3rem); }
+.badge-bar em { margin-left: auto; font-style: normal; font-size: 0.75rem; font-weight: 700; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+.passport-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 60%),
+    var(--color-surface);
+}
+.passport-teaser > div:last-child { flex: 1 1 18rem; }
+
+.passport-skeleton { height: 22rem; border-radius: var(--radius-lg); background: var(--color-surface-2); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+.visited-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.45rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #14161a;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  animation: badge-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.visited-mark svg { color: var(--color-ok); }
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }

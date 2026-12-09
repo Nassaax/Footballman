@@ -23,6 +23,7 @@ export function SiteFooter() {
               <Link href="/stades" style={{ fontSize: "0.9rem" }}>Tous les stades</Link>
               <Link href="/carte" style={{ fontSize: "0.9rem" }}>Carte de Belgique</Link>
               <Link href="/recherche" style={{ fontSize: "0.9rem" }}>Recherche</Link>
+              <Link href="/passeport" style={{ fontSize: "0.9rem" }}>Mon passeport</Link>
               <Link href="/favoris" style={{ fontSize: "0.9rem" }}>Mes favoris</Link>
             </nav>
             <nav aria-label="Le projet" style={{ display: "grid", gap: "0.5rem" }}>

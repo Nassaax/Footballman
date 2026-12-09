@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Celebration } from "@/components/Celebration";
 import { baseMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <BottomNav />
+        <Celebration />
         {site.analytics.plausibleDomain ? (
           <Script
             defer

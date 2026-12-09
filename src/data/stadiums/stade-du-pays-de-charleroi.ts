@@ -44,6 +44,7 @@ const stadium: Stadium = {
     source: viaSearch("Sporting Charleroi — informations jour de match", "https://www.sporting-charleroi.be/faq/matchday-info/"),
     train: "Charleroi-Central est proche du stade : c'est l'un des accès ferroviaires les plus pratiques du championnat.",
     station: "Charleroi-Central, puis métro ligne 4 direction Gilly",
+    stationShort: "Charleroi-Central, puis métro 4",
     transit:
       "Depuis Charleroi-Central, prenez le métro léger ligne 4 en direction de Gilly et descendez à Waterloo : les stations Casernes et Waterloo sont les plus proches du stade. En bus TEC : lignes 18, 43, 50, 710, VILLE, E83 ou S63. Attention, l'arrêt Janson est fermé les jours de match.",
     car: "Accès autoroutier direct par le ring de Charleroi, mais stationnement urbain contraint aux abords immédiats.",
@@ -61,7 +62,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "Charleroi est l'un des rares stades belges où l'avant-match se vit vraiment en centre-ville, à pied, dans les cafés.",
     places: [],
-    timing: v("1 h 30 avant, avec le trajet depuis le centre compté dans le temps.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("1 h 30 avant, avec le trajet depuis le centre compté dans le temps.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 30 avant, trajet compris"),
   },
   afterMatch: {
     intro: "La proximité de la gare rend le retour simple, mais les quais se remplissent d'un coup.",

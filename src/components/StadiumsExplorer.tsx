@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Club, Stadium } from "@/data/types";
 import { StadiumCard } from "./StadiumCard";
 import { formatNumber, isVerified } from "@/lib/format";
@@ -18,6 +18,23 @@ export function StadiumsExplorer({ cards }: { cards: Card[] }) {
   const [region, setRegion] = useState<(typeof regions)[number]>("Toutes");
   const [sort, setSort] = useState<(typeof sorts)[number]["id"]>("alpha");
   const [query, setQuery] = useState("");
+  const barRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+
+  /* Le filet n'apparaît qu'une fois la barre collée, sinon il flotte sous les
+     filtres en haut de page sans rien séparer. */
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const header = getComputedStyle(document.documentElement).getPropertyValue("--header-h");
+    const offset = parseInt(header, 10) || 64;
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(entry.intersectionRatio < 1),
+      { rootMargin: `-${offset + 1}px 0px 0px 0px`, threshold: [1] },
+    );
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -49,7 +66,12 @@ export function StadiumsExplorer({ cards }: { cards: Card[] }) {
 
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+      <div
+        ref={barRef}
+        className="filter-bar"
+        data-stuck={stuck}
+        style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}
+      >
         <label style={{ flex: "1 1 220px", minWidth: 200 }}>
           <span className="sr-only">Filtrer par club, stade ou ville</span>
           <input

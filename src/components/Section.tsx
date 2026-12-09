@@ -10,7 +10,9 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div id={id} style={{ maxWidth: "68ch", scrollMarginTop: "5rem" }}>
+    /* La marge de défilement vient de la règle globale `[id]`, qui dégage
+       l'en-tête et le sommaire collants. */
+    <div id={id} style={{ maxWidth: "68ch" }}>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h2
         className="display"

@@ -2,6 +2,7 @@ import { clubs as baseClubs } from "@/data/clubs";
 import { stadiums as baseStadiums } from "@/data/stadiums";
 import type { Club, Stadium, StadiumWithClub } from "@/data/types";
 import { merge, readOverrides } from "./overrides";
+import type { PassportStadium } from "./passport-core";
 
 /**
  * Couche d'accès au contenu.
@@ -73,4 +74,26 @@ export function getAllStadiumsWithClubs(): StadiumWithClub[] {
     club: hostClub(stadium),
     coTenants: coTenants(stadium),
   }));
+}
+
+/**
+ * Vue minimale des stades pour le passeport : ce qui part au navigateur, et
+ * rien d'autre. Ordre alphabétique des villes, pour une grille prévisible.
+ */
+export function getPassportStadiums(): PassportStadium[] {
+  return stadiums
+    .map((s) => {
+      const host = hostClub(s);
+      return {
+        id: s.id,
+        slug: s.slug,
+        name: s.name,
+        city: s.city,
+        region: host.region,
+        lat: s.latitude,
+        lon: s.longitude,
+        clubs: [host, ...coTenants(s)].map((c) => ({ id: c.id, name: c.name, color: c.colors.primary })),
+      };
+    })
+    .sort((a, b) => a.city.localeCompare(b.city, "fr") || a.name.localeCompare(b.name, "fr"));
 }

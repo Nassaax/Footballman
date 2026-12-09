@@ -43,6 +43,7 @@ const stadium: Stadium = {
     train:
       "Beveren est sur l'axe Anvers-Gand. La gare est à une dizaine de minutes à pied des abords du stade : c'est l'accès le plus simple.",
     station: "Beveren, à environ 10 minutes à pied",
+    stationShort: "Beveren · 10 min à pied",
     walk: "Environ 10 minutes depuis la gare de Beveren.",
     car:
       "Accès autoroutier direct, mais le stationnement du stade est payant et segmenté par zone, avec des tarifs qui varient fortement d'un parking à l'autre.",
@@ -58,7 +59,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.skbeveren.be") },
   rules: defaultRules(),
-  beforeMatch: { intro: "L'avant-match est local : cafés de Beveren, puis le stade à quelques minutes.", places: [], timing: v("1 h avant le coup d'envoi suffit.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "L'avant-match est local : cafés de Beveren, puis le stade à quelques minutes.", places: [], timing: v("1 h avant le coup d'envoi suffit.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h avant") },
   afterMatch: { intro: "Sortie rapide et retour ferroviaire simple vers Anvers ou Gand.", tips: ["Vérifier les derniers trains vers Anvers et Gand."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Ce stade a vu jouer la coupe d'Europe", body: "Beveren a été un club majeur du football belge avant de disparaître du haut niveau. Le stade a conservé cette mémoire.", source: WIKI, socialReady: true },
