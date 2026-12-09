@@ -47,8 +47,11 @@ JavaScript partagé, 48 pages prérendues.
 
 ## 3. Déploiement
 
-En production : **https://footballman.vercel.app** (projet Vercel `footballman`, branche
+En production : **https://stadiabelgica.vercel.app** (projet Vercel `stadiabelgica`, branche
 `main`, framework Next.js, Node 22).
+
+L'ancienne adresse `footballman.vercel.app` reste attachée au projet et sert le même site : elle
+ne casse aucun lien déjà partagé, mais n'est plus l'URL canonique.
 
 Chaque push sur `main` déclenche un déploiement de production ; les autres branches produisent
 des previews protégées par Vercel Authentication.
