@@ -28,7 +28,11 @@ export type TrackedEvent =
   | "photo_form_open"
   | "photo_submitted"
   | "support_click"
-  | "premium_interest";
+  | "premium_interest"
+  | "passport_stamp"
+  | "passport_unstamp"
+  | "passport_share"
+  | "badge_unlock";
 
 export function track(event: TrackedEvent, props?: Props) {
   if (typeof window === "undefined") return;

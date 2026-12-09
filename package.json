@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/check-facts.mjs"
+    "test": "node scripts/check-facts.mjs && node scripts/check-passport.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",

@@ -73,7 +73,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # build de production
 npm run typecheck
-npm test           # intégrité des données éditoriales
+npm test           # intégrité des données + logique du passeport
 ```
 
 `npm test` n'a pas de dépendance : il importe `src/data` directement et vérifie ce que
@@ -83,6 +83,21 @@ valeur. Ensuite les formes courtes (`Fact.short`), qui reformulent une valeur sa
 liées à elle : il refuse une forme courte qui avance un chiffre absent de la valeur
 complète, ou qui laisse tomber une réserve (« pas desservie le week-end »). À lancer
 après toute retouche dans `src/data`.
+
+Il contrôle aussi le passeport des stades (`scripts/check-passport.mjs`) : le lien de
+partage rouvre exactement le même tableau, un passeport complet débloque tous les badges,
+un stade partagé ne compte qu'un tampon, et la distance citée par le badge « grand écart »
+est bien celle que l'on calcule.
+
+### Passeport des stades
+
+`/passeport` : le supporter tamponne chaque stade où il a vu un match (« J'y suis allé »
+sur la fiche), débloque des badges et partage son score. Tout reste dans le navigateur
+(`localStorage`, sans compte) ; le lien de partage ne contient que la liste des stades
+cochés, encodée en base 36. Les badges ne reposent que sur ce que le supporter déclare et
+sur nos propres données (région du club hôte, coordonnées) : aucun n'affirme un fait
+extérieur. Pas de série à entretenir ni de notification : on récompense des matchs vus,
+pas du temps d'écran.
 
 Variables d'environnement (toutes optionnelles) :
 

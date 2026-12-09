@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const items = [
+const items: { href: string; label: string; d: string; also?: string }[] = [
   { href: "/", label: "Accueil", d: "M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z" },
   { href: "/stades", label: "Stades", d: "M3 19V9l9-5 9 5v10M7 19v-6h10v6" },
   { href: "/carte", label: "Carte", d: "M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6 9 3Zm0 0v15m6-12v15" },
-  { href: "/favoris", label: "Favoris", d: "M12 20s-7-4.4-7-9.1A3.9 3.9 0 0 1 12 8.4 3.9 3.9 0 0 1 19 10.9C19 15.6 12 20 12 20Z" },
+  { href: "/passeport", label: "Passeport", d: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z", also: "/favoris" },
   { href: "/recherche", label: "Chercher", d: "M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM16 16l4.5 4.5" },
 ];
 
@@ -34,7 +34,9 @@ export function BottomNav() {
     >
       {items.map((item) => {
         const active =
-          item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          item.href === "/"
+            ? pathname === "/"
+            : pathname.startsWith(item.href) || Boolean(item.also && pathname.startsWith(item.also));
         return (
           <Link
             key={item.href}

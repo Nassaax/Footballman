@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getClubCards, getStadiums } from "@/lib/content";
+import { getClubCards, getPassportStadiums, getStadiums } from "@/lib/content";
+import { PassportTeaser } from "@/components/PassportTeaser";
 import { StadiumCard } from "@/components/StadiumCard";
 import { StadiumVisual } from "@/components/StadiumVisual";
 import { SectionHeading } from "@/components/Section";
@@ -85,6 +86,11 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* ------------------------------------------------------ PASSEPORT */}
+      <section className="shell" style={{ paddingBottom: "3rem" }}>
+        <PassportTeaser all={getPassportStadiums()} />
       </section>
 
       {/* -------------------------------------------------------- LES STADES */}

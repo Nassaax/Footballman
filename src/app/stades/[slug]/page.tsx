@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStadiumBySlug, getStadiums } from "@/lib/content";
+import { getPassportStadiums, getStadiumBySlug, getStadiums } from "@/lib/content";
+import { StampButton } from "@/components/StampButton";
 import { StadiumImage } from "@/components/StadiumVisual";
 import { SectionHeading } from "@/components/Section";
 import { Timeline } from "@/components/Timeline";
@@ -105,6 +106,7 @@ export default async function StadiumPage({
             <Link href="#histoire" className="btn" style={{ background: "#fff", color: "#111" }}>
               Découvrir le stade
             </Link>
+            <StampButton stadiumId={stadium.id} all={getPassportStadiums()} />
             <FavoriteButton id={club.id} label={club.name} onDark />
           </div>
         </div>

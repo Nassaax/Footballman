@@ -9,7 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const links = [
   { href: "/stades", label: "Stades" },
   { href: "/carte", label: "Carte" },
-  { href: "/favoris", label: "Favoris" },
+  { href: "/passeport", label: "Passeport" },
   { href: "/a-propos", label: "Méthode" },
 ];
 
