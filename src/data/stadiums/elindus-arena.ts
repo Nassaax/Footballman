@@ -43,8 +43,8 @@ const stadium: Stadium = {
   access: buildAccess({
     source: viaSearch("SV Zulte Waregem — Elindus Arena", "https://www.essevee.be/nl/elindus-arena"),
     train: "Waregem est desservie sur l'axe Gand-Courtrai, et la gare est à distance de marche du stade.",
+    // Pas de forme courte : la valeur tient déjà sur une ligne.
     station: "Waregem, à distance de marche",
-    stationShort: "Waregem, à distance de marche",
     transit: "L'arrêt de bus le plus proche est « Waregem Regenboogstadion », au pied du stade.",
     car: "Accès autoroutier direct, abords dégagés : c'est l'un des stades les plus confortables du championnat en voiture.",
     parking: [

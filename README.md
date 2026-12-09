@@ -70,7 +70,16 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # build de production
 npm run typecheck
+npm test           # intégrité des données éditoriales
 ```
+
+`npm test` n'a pas de dépendance : il importe `src/data` directement et vérifie ce que
+la relecture humaine laisse passer. D'abord la promesse du site — une donnée marquée
+vérifiée porte une source et une date, une donnée à confirmer ne transporte pas de
+valeur. Ensuite les formes courtes (`Fact.short`), qui reformulent une valeur sans être
+liées à elle : il refuse une forme courte qui avance un chiffre absent de la valeur
+complète, ou qui laisse tomber une réserve (« pas desservie le week-end »). À lancer
+après toute retouche dans `src/data`.
 
 Variables d'environnement (toutes optionnelles) :
 
