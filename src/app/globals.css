@@ -34,6 +34,21 @@
 
 :root {
   color-scheme: light;
+
+  /*
+   * Hauteur du chrome collant (en-tête + sommaire de fiche). Les ancres s'en
+   * servent comme marge de défilement : sans cela, cliquer « Tribunes » place
+   * le titre sous les barres fixes, et le lecteur atterrit au milieu d'un
+   * paragraphe sans savoir où il est.
+   */
+  --header-h: 64px;
+  --subnav-h: 46px;
+  --sticky-offset: calc(var(--header-h) + var(--subnav-h));
+}
+
+/* Toute cible d'ancre dégage le chrome collant, plus une respiration. */
+[id] {
+  scroll-margin-top: calc(var(--sticky-offset) + 1.25rem);
 }
 
 /* Repli sans JavaScript : le script anti-flash pose ensuite data-theme. */
@@ -495,6 +510,161 @@ a:hover > div > .stadium-visual {
   font-size: 0.625rem;
   color: rgba(255, 255, 255, 0.72);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ------------------------------------------------- l'essentiel (fiche stade) */
+
+.essentials {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 620px) {
+  .essentials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .essentials {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.essential {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1.125rem 2.5rem 1.125rem 1.125rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.2s,
+    transform 0.25s var(--ease-out-soft);
+}
+
+.essential:hover {
+  border-color: var(--color-text);
+  transform: translateY(-2px);
+}
+
+.essential:active {
+  transform: translateY(0);
+}
+
+.essential-label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.essential-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  /* La valeur complète vit dans sa section : ici on donne le coup d'œil. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.essential-tbc {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.essential-hint {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.essential-arrow {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.125rem;
+  color: var(--color-muted);
+  transition:
+    transform 0.25s var(--ease-out-soft),
+    color 0.2s;
+}
+
+.essential:hover .essential-arrow {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------- barre de filtres (index) */
+
+/*
+ * Les filtres restent accessibles pendant qu'on parcourt les dix-huit cartes :
+ * sans cela il faut remonter en haut de page pour changer de région.
+ * Les marges négatives font déborder le fond jusqu'aux bords du `shell`.
+ */
+.filter-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  margin-inline: calc(var(--spacing-gutter) * -1);
+  padding: 0.75rem var(--spacing-gutter);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+@media (min-width: 768px) {
+  .filter-bar {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+}
+
+.filter-bar[data-stuck="true"] {
+  border-bottom-color: var(--color-line);
+}
+
+/* ------------------------------------------- première visite : les étapes */
+
+@media (min-width: 800px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ------------------------------------------------------- relief des cartes */
+
+.card-lift {
+  transition:
+    transform 0.3s var(--ease-out-soft),
+    box-shadow 0.3s var(--ease-out-soft);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.3);
+}
+
+/* ------------------------------------------- progression de lecture (fiche) */
+
+.read-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 0.1s linear;
 }
 
 /* Sélecteur de fichier : le contrôle natif détonne avec le reste. */

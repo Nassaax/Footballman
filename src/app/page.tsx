@@ -163,7 +163,10 @@ export default function HomePage() {
             lede="Huit étapes, dans l'ordre. C'est tout ce qu'il faut savoir pour que la journée se passe bien."
           />
 
+          {/* Deux colonnes dès que la place le permet : en une seule, ces huit
+              étapes font un mur de texte qu'on ne lit pas jusqu'au bout. */}
           <ol
+            className="steps"
             style={{
               marginTop: "2.5rem",
               display: "grid",

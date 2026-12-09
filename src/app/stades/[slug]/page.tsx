@@ -20,6 +20,7 @@ import { SupportBlock } from "@/components/SupportBlock";
 import { StadiumSubNav } from "@/components/StadiumSubNav";
 import { StadiumPhotos } from "@/components/StadiumPhotos";
 import { StadiumHeroMedia } from "@/components/StadiumHeroMedia";
+import { StadiumEssentials } from "@/components/StadiumEssentials";
 import { breadcrumbJsonLd, canonical, stadiumJsonLd, stadiumMetadata } from "@/lib/seo";
 import { formatDate, formatNumber } from "@/lib/format";
 
@@ -111,6 +112,8 @@ export default async function StadiumPage({
 
       <StadiumSubNav anchors={anchors} />
 
+      <StadiumEssentials stadium={stadium} />
+
       {/* ---------------------------------------------------------- REPÈRES */}
       <section className="shell" style={{ paddingBlock: "2.5rem" }}>
         <dl className="grid-three">
@@ -120,7 +123,26 @@ export default async function StadiumPage({
               node: <FactValue fact={stadium.capacity} render={(v) => `${formatNumber(v)} places`} />,
             },
             { label: "Ouverture", node: <FactValue fact={stadium.openingYear} /> },
-            { label: "Adresse", node: <FactValue fact={stadium.address} /> },
+            {
+              label: "Adresse",
+              node: (
+                <>
+                  <FactValue fact={stadium.address} />
+                  {/* Une adresse affichée se recopie à la main ; un itinéraire
+                      s'ouvre. OpenStreetMap par cohérence avec la carte du
+                      site : pas de clé d'API, pas de traceur tiers. */}
+                  <a
+                    href={`https://www.openstreetmap.org/directions?to=${stadium.latitude}%2C${stadium.longitude}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline"
+                    style={{ display: "inline-block", marginTop: "0.5rem", fontSize: "0.8125rem" }}
+                  >
+                    Ouvrir l&apos;itinéraire ↗
+                  </a>
+                </>
+              ),
+            },
           ].map((item) => (
             <div key={item.label} className="card" style={{ padding: "1.25rem" }}>
               <dt className="eyebrow">{item.label}</dt>
@@ -139,7 +161,7 @@ export default async function StadiumPage({
       {/* -------------------------------------------------------- HISTOIRE */}
       <section className="section hairline">
         <div className="shell">
-          <SectionHeading id="histoire" eyebrow="Section 1" title="L'histoire" lede={`Ce que le ${stadium.name} a traversé, dans l'ordre. Les dates non vérifiées ne sont pas publiées.`} />
+          <SectionHeading id="histoire" eyebrow="Repères chronologiques" title="L'histoire" lede={`Ce que le ${stadium.name} a traversé, dans l'ordre. Les dates non vérifiées ne sont pas publiées.`} />
           <Timeline events={stadium.history} />
         </div>
       </section>
@@ -147,7 +169,7 @@ export default async function StadiumPage({
       {/* --------------------------------------------------------- FERVEUR */}
       <section className="section hairline">
         <div className="shell">
-          <SectionHeading id="ferveur" eyebrow="Section 2" title="La ferveur" lede={stadium.fervour.intro} />
+          <SectionHeading id="ferveur" eyebrow="Le public et ses rivalités" title="La ferveur" lede={stadium.fervour.intro} />
 
           <div className="grid-two" style={{ marginTop: "2.5rem", alignItems: "start" }}>
             <div style={{ display: "grid", gap: "1rem" }}>
@@ -231,7 +253,7 @@ export default async function StadiumPage({
         <div className="shell">
           <SectionHeading
             id="tribunes"
-            eyebrow="Section 3"
+            eyebrow="Choisir sa place"
             title="Les tribunes"
             lede="Choisissez une tribune sur le plan : nous décrivons son ambiance, son public et sa visibilité. Pas de notes arbitraires, uniquement du descriptif."
           />
@@ -244,7 +266,7 @@ export default async function StadiumPage({
         <div className="shell">
           <SectionHeading
             id="venir"
-            eyebrow="Section 4"
+            eyebrow="Train, transports, voiture, vélo"
             title="Comment venir"
             lede="Chaque stade a un mode d'accès qui fonctionne mieux que les autres. Les informations qui dépendent du jour du match sont signalées comme telles."
           />
@@ -258,7 +280,7 @@ export default async function StadiumPage({
       {/* ------------------------------------------------------ BILLETTERIE */}
       <section className="section hairline">
         <div className="shell">
-          <SectionHeading id="billetterie" eyebrow="Section 5" title="Comment obtenir une place ?" />
+          <SectionHeading id="billetterie" eyebrow="Billetterie" title="Comment obtenir une place ?" />
           <TicketingSection ticketing={stadium.ticketing} clubName={club.name} stadiumId={stadium.id} />
           <div style={{ marginTop: "1.5rem" }}>
             <PartnerSlot slot="stadium-tickets" stadiumId={stadium.id} />
@@ -271,7 +293,7 @@ export default async function StadiumPage({
         <div className="shell">
           <SectionHeading
             id="regles"
-            eyebrow="Section 6"
+            eyebrow="Règlement et contrôles"
             title="Ce que vous pouvez / ne pouvez pas faire"
             lede="Le cadre général est fixé par la loi football belge ; chaque club ajoute son règlement d'ordre intérieur. Quand nous n'avons pas vérifié un point auprès du club, nous l'indiquons."
           />
@@ -282,7 +304,7 @@ export default async function StadiumPage({
       {/* --------------------------------------------------- AVANT / APRÈS */}
       <section className="section hairline">
         <div className="shell">
-          <SectionHeading id="avant-apres" eyebrow="Section 7" title="Avant et après le match" />
+          <SectionHeading id="avant-apres" eyebrow="Autour du match" title="Avant et après le match" />
 
           <div className="grid-two" style={{ marginTop: "2.5rem", alignItems: "start" }}>
             <div>
@@ -345,7 +367,7 @@ export default async function StadiumPage({
         <div className="shell">
           <SectionHeading
             id="jour-de-match"
-            eyebrow="Section 8"
+            eyebrow="Votre déroulé, heure par heure"
             title="Votre jour de match"
             lede="Indiquez l'heure du coup d'envoi et votre tribune : le déroulé se recalcule."
           />
@@ -358,7 +380,7 @@ export default async function StadiumPage({
         <div className="shell">
           <SectionHeading
             id="anecdotes"
-            eyebrow="Section 9"
+            eyebrow="À raconter au bar"
             title="Vous ne saviez probablement pas que…"
             lede="Des histoires courtes, vérifiables, faites pour être racontées."
           />
