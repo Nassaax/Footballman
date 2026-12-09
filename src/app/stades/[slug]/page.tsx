@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPassportStadiums, getStadiumBySlug, getStadiums } from "@/lib/content";
 import { StampButton } from "@/components/StampButton";
+import { SplitText } from "@/components/SplitText";
 import { StadiumImage } from "@/components/StadiumVisual";
 import { SectionHeading } from "@/components/Section";
 import { Timeline } from "@/components/Timeline";
@@ -85,24 +86,27 @@ export default async function StadiumPage({
       />
 
       {/* ------------------------------------------------------------- HERO */}
-      <section style={{ position: "relative", minHeight: "min(82svh, 720px)", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
-        <StadiumHeroMedia stadiumId={stadium.id} stadiumName={stadium.name}>
-          <StadiumImage stadium={stadium} club={club} variant="hero" className="stadium-visual" />
-        </StadiumHeroMedia>
+      <section className="hero" style={{ position: "relative", minHeight: "min(82svh, 720px)", display: "flex", alignItems: "flex-end", overflow: "hidden", "--club": club.colors.primary } as React.CSSProperties}>
+        <div className="hero-media">
+          <StadiumHeroMedia stadiumId={stadium.id} stadiumName={stadium.name}>
+            <StadiumImage stadium={stadium} club={club} variant="hero" className="stadium-visual" />
+          </StadiumHeroMedia>
+        </div>
+        <div className="floodlights" aria-hidden="true" />
 
-        <div className="shell rise" style={{ position: "relative", paddingBottom: "3rem", paddingTop: "6rem" }}>
-          <p className="eyebrow" style={{ color: "rgba(255,255,255,.78)" }}>
+        <div className="shell hero-copy" style={{ position: "relative", paddingBottom: "3rem", paddingTop: "6rem" }}>
+          <p className="eyebrow hero-in" style={{ color: "rgba(255,255,255,.78)" }}>
             {stadium.city} · {club.name}
             {coTenants.length > 0 ? ` & ${coTenants.map((c) => c.name).join(", ")}` : ""}
           </p>
           <h1 className="display" style={{ color: "#fff", fontSize: "clamp(2.25rem, 9vw, 5rem)", marginTop: "0.875rem" }}>
-            {stadium.name}
+            <SplitText text={stadium.name} delay={0.15} />
           </h1>
-          <p style={{ color: "rgba(255,255,255,.9)", fontSize: "clamp(1rem, 3vw, 1.25rem)", marginTop: "1rem", maxWidth: "46ch", textWrap: "pretty" }}>
+          <p className="hero-in" style={{ color: "rgba(255,255,255,.9)", fontSize: "clamp(1rem, 3vw, 1.25rem)", marginTop: "1rem", maxWidth: "46ch", textWrap: "pretty", "--i": 5 } as React.CSSProperties}>
             {stadium.tagline}
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1.75rem" }}>
+          <div className="hero-in" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1.75rem", "--i": 7 } as React.CSSProperties}>
             <Link href="#histoire" className="btn" style={{ background: "#fff", color: "#111" }}>
               Découvrir le stade
             </Link>
@@ -140,7 +144,7 @@ export default async function StadiumPage({
         <div className="shell">
           <SectionHeading id="ferveur" eyebrow="Le public et ses rivalités" title="La ferveur" lede={stadium.fervour.intro} />
 
-          <div className="grid-two" style={{ marginTop: "2.5rem", alignItems: "start" }}>
+          <div className="grid-two" data-stagger="" style={{ marginTop: "2.5rem", alignItems: "start" }}>
             <div style={{ display: "grid", gap: "1rem" }}>
               <div className="card" style={{ padding: "1.5rem" }}>
                 <p className="eyebrow">Traditions</p>

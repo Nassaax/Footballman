@@ -128,7 +128,7 @@ export function StadiumEssentials({ stadium }: { stadium: Stadium }) {
         L&apos;essentiel avant d&apos;y aller
       </h2>
 
-      <ul className="essentials">
+      <ul className="essentials" data-stagger="">
         {tiles.map((tile) => {
           const body = (
             <>
@@ -164,7 +164,7 @@ export function StadiumEssentials({ stadium }: { stadium: Stadium }) {
         entier pour trois valeurs d'une ligne. Même contenu, mêmes sources,
         en bandeau.
       */}
-      <dl className="identity">
+      <dl className="identity" data-reveal="">
         <div>
           <dt className="essential-label">Capacité</dt>
           <dd>

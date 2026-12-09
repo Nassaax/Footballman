@@ -98,7 +98,7 @@ export function PassportView({ all }: { all: PassportStadium[] }) {
       {/* -------------------------------------------------------- tampons */}
       <section aria-labelledby="tampons">
         <h2 id="tampons" className="eyebrow">Les {stats.total} tampons</h2>
-        <ul className="stamp-grid">
+        <ul className="stamp-grid" data-stagger="scale">
           {all.map((s) => (
             <StampTile key={s.id} stadium={s} visits={visits} />
           ))}

@@ -2,7 +2,7 @@ import type { TimelineEvent } from "@/data/types";
 
 export function Timeline({ events }: { events: TimelineEvent[] }) {
   return (
-    <ol style={{ marginTop: "2.5rem", display: "grid", gap: 0 }}>
+    <ol className="timeline" data-stagger="left" style={{ marginTop: "2.5rem", display: "grid", gap: 0 }}>
       {events.map((event, i) => (
         <li
           key={`${event.year}-${event.title}`}
@@ -15,12 +15,13 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
           }}
         >
           <div style={{ position: "relative" }}>
-            <span className="display" style={{ fontSize: "1.125rem", color: "var(--color-accent)" }}>
+            <span className="display timeline-year" style={{ fontSize: "1.125rem", color: "var(--color-accent)" }}>
               {event.year}
             </span>
             {i < events.length - 1 ? (
               <span
                 aria-hidden="true"
+                className="timeline-line"
                 style={{
                   position: "absolute",
                   left: "0.28rem",

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getClubCards, getPassportStadiums, getStadiums } from "@/lib/content";
 import { PassportTeaser } from "@/components/PassportTeaser";
+import { SplitText } from "@/components/SplitText";
+import { Marquee } from "@/components/Marquee";
 import { StadiumCard } from "@/components/StadiumCard";
 import { StadiumVisual } from "@/components/StadiumVisual";
 import { SectionHeading } from "@/components/Section";
@@ -32,8 +34,8 @@ export default function HomePage() {
   return (
     <>
       {/* ------------------------------------------------------------- HERO */}
-      <section style={{ position: "relative", minHeight: "min(88svh, 780px)", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0 }}>
+      <section className="hero" style={{ position: "relative", minHeight: "min(88svh, 780px)", display: "flex", alignItems: "flex-end", overflow: "hidden", "--club": hero.club.colors.primary } as React.CSSProperties}>
+        <div className="hero-media" style={{ position: "absolute", inset: 0 }}>
           <StadiumVisual
             stadium={hero.stadium}
             club={hero.club}
@@ -41,22 +43,23 @@ export default function HomePage() {
             className="stadium-visual"
           />
         </div>
+        <div className="floodlights" aria-hidden="true" />
 
-        <div className="shell rise" style={{ position: "relative", paddingBottom: "3.5rem", paddingTop: "6rem" }}>
-          <p className="eyebrow" style={{ color: "rgba(255,255,255,.78)" }}>
+        <div className="shell hero-copy" style={{ position: "relative", paddingBottom: "3.5rem", paddingTop: "6rem" }}>
+          <p className="eyebrow hero-in" style={{ color: "rgba(255,255,255,.78)" }}>
             Jupiler Pro League · Saison {site.season}
           </p>
           <h1
             className="display"
             style={{ color: "#fff", fontSize: "clamp(2.75rem, 11vw, 6.5rem)", marginTop: "1rem", maxWidth: "16ch" }}
           >
-            Entrez dans le stade.
+            <SplitText text="Entrez dans le stade." delay={0.15} />
           </h1>
-          <p style={{ color: "rgba(255,255,255,.88)", fontSize: "clamp(1rem, 3.2vw, 1.375rem)", marginTop: "1.25rem", maxWidth: "48ch", textWrap: "pretty" }}>
+          <p className="hero-in" style={{ "--i": 5, color: "rgba(255,255,255,.88)", fontSize: "clamp(1rem, 3.2vw, 1.375rem)", marginTop: "1.25rem", maxWidth: "48ch", textWrap: "pretty" } as React.CSSProperties}>
             Découvrez l'histoire, la ferveur et l'expérience des stades du football belge.
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "2rem" }}>
+          <div className="hero-in" style={{ "--i": 7, display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "2rem" } as React.CSSProperties}>
             <Link href="/stades" className="btn" style={{ background: "#fff", color: "#111" }}>
               Explorer les stades
             </Link>
@@ -69,27 +72,41 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+
+        <a href="#mon-club" className="scroll-cue" aria-label="Faire défiler vers les stades">
+          <span />
+        </a>
       </section>
 
       {/* ------------------------------------------------------- REPÈRES */}
       <section className="shell" style={{ paddingBlock: "2.5rem" }}>
-        <dl style={{ display: "flex", flexWrap: "wrap", gap: "2.5rem" }}>
+        <dl data-stagger="" style={{ display: "flex", flexWrap: "wrap", gap: "2.5rem" }}>
           {[
-            { k: "18 clubs", v: "en Jupiler Pro League 2026-2027" },
-            { k: "17 enceintes", v: "le Jan Breydel est partagé par deux clubs" },
-            { k: `${formatNumber(totalCapacity)} places`, v: "de capacité cumulée vérifiée" },
-            { k: "34 journées", v: "sans play-offs cette saison" },
+            { n: 18, unit: "clubs", v: "en Jupiler Pro League 2026-2027" },
+            { n: stadiums.length, unit: "enceintes", v: "le Jan Breydel est partagé par deux clubs" },
+            { n: totalCapacity, unit: "places", v: "de capacité cumulée vérifiée" },
+            { n: 34, unit: "journées", v: "sans play-offs cette saison" },
           ].map((item) => (
-            <div key={item.k}>
-              <dt className="display" style={{ fontSize: "1.5rem" }}>{item.k}</dt>
+            <div key={item.unit}>
+              {/* Le chiffre complet est dans le HTML : le défilement n'est qu'un effet. */}
+              <dt className="display" style={{ fontSize: "1.5rem", fontVariantNumeric: "tabular-nums" }}>
+                <span data-count={item.n}>{formatNumber(item.n)}</span> {item.unit}
+              </dt>
               <dd style={{ fontSize: "0.8125rem", color: "var(--color-muted)", marginTop: 2 }}>{item.v}</dd>
             </div>
           ))}
         </dl>
       </section>
 
+      {/* --------------------------------------------------------- BANDEAU */}
+      <Marquee
+        items={cards
+          .filter((c, i, all) => all.findIndex((x) => x.stadium.id === c.stadium.id) === i)
+          .map(({ club, stadium }) => ({ name: stadium.name, city: stadium.city, slug: stadium.slug, color: club.colors.primary }))}
+      />
+
       {/* ------------------------------------------------------ PASSEPORT */}
-      <section className="shell" style={{ paddingBottom: "3rem" }}>
+      <section className="shell" data-reveal="scale" style={{ paddingBlock: "3rem" }}>
         <PassportTeaser all={getPassportStadiums()} />
       </section>
 
@@ -115,7 +132,7 @@ export default function HomePage() {
         </div>
 
         <div className="shell only-desktop" style={{ marginTop: "2.5rem" }}>
-          <div className="grid-stadiums">
+          <div className="grid-stadiums" data-stagger="scale">
             {cards.map(({ club, stadium }, i) => (
               <div
                 key={club.id}
@@ -143,7 +160,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <ul style={{ display: "grid", gap: "0.5rem" }}>
+            <ul data-stagger="" style={{ display: "grid", gap: "0.5rem" }}>
               {["Flandre", "Bruxelles", "Wallonie"].map((region) => {
                 const list = stadiums.filter((s) => clubById.get(s.clubId)?.region === region);
                 return (
@@ -173,6 +190,7 @@ export default function HomePage() {
               étapes font un mur de texte qu'on ne lit pas jusqu'au bout. */}
           <ol
             className="steps"
+            data-stagger=""
             style={{
               marginTop: "2.5rem",
               display: "grid",
@@ -221,7 +239,7 @@ export default function HomePage() {
               title="Rien d'inventé. Jamais."
               lede="Une information pratique qui change — un tarif, un parking, une règle d'accès — est datée et sourcée. Quand nous ne savons pas, nous écrivons « Information à confirmer » plutôt que de remplir une fiche."
             />
-            <ul style={{ display: "grid", gap: "0.75rem", alignSelf: "center" }}>
+            <ul data-stagger="left" style={{ display: "grid", gap: "0.75rem", alignSelf: "center" }}>
               {[
                 "Priorité aux sites officiels des clubs, puis à la Pro League.",
                 "Chaque donnée sensible affiche sa source et sa date de vérification.",
