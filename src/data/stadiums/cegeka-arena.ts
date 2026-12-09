@@ -44,6 +44,7 @@ const stadium: Stadium = {
     source: viaSearch("KRC Genk — accessibilité", "https://www.krcgenk.be/nl/faq/bereikbaarheid"),
     train: "Genk est relié au réseau ferré, mais la gare n'est pas adjacente au stade : une liaison bus est nécessaire.",
     station: "Genk, puis bus De Lijn ligne 3",
+    stationShort: "Genk, puis bus De Lijn 3",
     transit:
       "Le bus De Lijn ligne 3 dessert le stade, avec un arrêt à une centaine de mètres de l'entrée.",
     car:
@@ -64,7 +65,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "L'avant-match se concentre autour du complexe sportif plutôt qu'en centre-ville : c'est une expérience de type arena, pas de quartier.",
     places: [],
-    timing: v("1 h 15 à 1 h 30 avant le coup d'envoi suffisent grâce aux abords dégagés.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("1 h 15 à 1 h 30 avant le coup d'envoi suffisent grâce aux abords dégagés.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 15 à 1 h 30 avant"),
   },
   afterMatch: {
     intro: "La sortie est fluide à pied, plus lente en voiture : les parkings se vident par un nombre limité d'axes.",

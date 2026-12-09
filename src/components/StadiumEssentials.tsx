@@ -1,17 +1,18 @@
 import Link from "next/link";
-import type { Stadium } from "@/data/types";
-import { isVerified } from "@/lib/format";
+import type { Fact, Stadium } from "@/data/types";
+import { formatDate, formatNumber, isVerified } from "@/lib/format";
 
 /**
- * Résumé pratique placé juste sous le hero.
+ * Bloc d'ouverture de la fiche stade : ce qu'il faut savoir avant d'y aller.
  *
  * Raison d'être : la fiche est longue, et le lecteur du samedi matin ne vient
  * pas pour l'histoire du club — il veut savoir quand partir, où descendre et
- * ce qui est interdit. Ces réponses étaient à cinq écrans de défilement.
+ * ce qui est fermé. Ces réponses étaient à cinq écrans de défilement.
  *
  * Rien n'est inventé ici : chaque tuile lit un `Fact` existant et renvoie à la
- * section qui le détaille avec sa source. Une donnée non vérifiée affiche
- * « À confirmer » plutôt qu'une approximation rassurante.
+ * section qui le détaille. On affiche `short` quand la rédaction en a écrit une
+ * — même information, même source, taillée pour une ligne — et `value` sinon.
+ * Une donnée non vérifiée affiche « À confirmer », jamais une approximation.
  */
 
 type Tile = {
@@ -21,6 +22,12 @@ type Tile = {
   href: string;
   external?: boolean;
 };
+
+/** Forme courte si la rédaction en a prévu une, valeur complète à défaut. */
+function glance(fact: Fact<string>): string | null {
+  if (!isVerified(fact)) return null;
+  return fact.short ?? (fact.value as string);
+}
 
 function Arrow() {
   return (
@@ -41,30 +48,58 @@ function Arrow() {
   );
 }
 
+/** Source d'une donnée d'identité, en note de bas de ligne. */
+function Provenance({ fact }: { fact: Fact<unknown> }) {
+  if (!isVerified(fact) || (!fact.source && !fact.lastVerified)) return null;
+  return (
+    <span className="id-source">
+      {fact.source?.url ? (
+        <a href={fact.source.url} target="_blank" rel="noopener noreferrer nofollow" className="link-underline">
+          {fact.source.label}
+        </a>
+      ) : (
+        fact.source?.label
+      )}
+      {fact.lastVerified ? ` · vérifié le ${formatDate(fact.lastVerified)}` : null}
+    </span>
+  );
+}
+
+function IdentityValue<T>({
+  fact,
+  render,
+}: {
+  fact: Fact<T>;
+  render?: (value: T) => string;
+}) {
+  if (!isVerified(fact)) {
+    return <span className="id-value id-tbc">Information à confirmer</span>;
+  }
+  const raw = fact.value as T;
+  return <span className="id-value">{render ? render(raw) : String(raw)}</span>;
+}
+
 export function StadiumEssentials({ stadium }: { stadium: Stadium }) {
   const { access, beforeMatch, ticketing } = stadium;
 
   const consignes = access.matchdayOnly.length;
-  const station = isVerified(access.train.nearestStation)
-    ? (access.train.nearestStation.value as string)
-    : null;
+  const station = glance(access.train.nearestStation);
 
   const tiles: Tile[] = [
     {
       label: "Quand arriver",
-      value: isVerified(beforeMatch.timing) ? (beforeMatch.timing.value as string) : null,
+      value: glance(beforeMatch.timing),
       href: "#jour-de-match",
     },
     {
       label: "Gare la plus proche",
       value: station,
       /*
-       * Certaines fiches donnent un nom de gare court, d'autres une phrase qui
-       * mentionne déjà le temps de marche. Dans le second cas, répéter ce temps
-       * en dessous ne fait que dire deux fois la même chose.
+       * Le temps de marche n'a d'intérêt que s'il n'est pas déjà dans la ligne
+       * au-dessus : sinon la tuile dit deux fois la même chose.
        */
       hint:
-        station && station.length < 60 && isVerified(access.train.walk)
+        station && !/min|minute|km|pied/i.test(station) && isVerified(access.train.walk)
           ? (access.train.walk.value as string)
           : undefined,
       href: "#venir",
@@ -72,14 +107,14 @@ export function StadiumEssentials({ stadium }: { stadium: Stadium }) {
     {
       label: "Les jours de match",
       value:
-        consignes > 0
-          ? `${consignes} consigne${consignes > 1 ? "s" : ""} à connaître`
-          : null,
+        consignes > 0 ? `${consignes} consigne${consignes > 1 ? "s" : ""} à connaître` : null,
       hint: consignes > 0 ? "Fermetures, parkings réservés, horaires" : undefined,
       href: "#venir",
     },
     {
       label: "Billetterie",
+      /* Pas le nom court du club ici : « Club » et « Cercle » ne veulent rien
+         dire isolés, et le hero nomme déjà l'équipe juste au-dessus. */
       value: ticketing.officialUrl ? "Billetterie officielle du club" : null,
       hint: ticketing.officialUrl ? "La seule source fiable pour les tarifs" : undefined,
       href: ticketing.officialUrl ?? "#billetterie",
@@ -111,12 +146,7 @@ export function StadiumEssentials({ stadium }: { stadium: Stadium }) {
           return (
             <li key={tile.label}>
               {tile.external ? (
-                <a
-                  className="essential"
-                  href={tile.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a className="essential" href={tile.href} target="_blank" rel="noopener noreferrer">
                   {body}
                 </a>
               ) : (
@@ -128,6 +158,47 @@ export function StadiumEssentials({ stadium }: { stadium: Stadium }) {
           );
         })}
       </ul>
+
+      {/*
+        Fiche d'identité : trois cartes à source visible occupaient un écran
+        entier pour trois valeurs d'une ligne. Même contenu, mêmes sources,
+        en bandeau.
+      */}
+      <dl className="identity">
+        <div>
+          <dt className="essential-label">Capacité</dt>
+          <dd>
+            <IdentityValue fact={stadium.capacity} render={(n) => `${formatNumber(n)} places`} />
+            <Provenance fact={stadium.capacity} />
+          </dd>
+        </div>
+
+        <div>
+          <dt className="essential-label">Ouverture</dt>
+          <dd>
+            <IdentityValue fact={stadium.openingYear} />
+            <Provenance fact={stadium.openingYear} />
+          </dd>
+        </div>
+
+        <div>
+          <dt className="essential-label">Adresse</dt>
+          <dd>
+            <IdentityValue fact={stadium.address} />
+            {/* Une adresse affichée se recopie à la main ; un itinéraire
+                s'ouvre. OpenStreetMap par cohérence avec la carte du site :
+                pas de clé d'API, pas de traceur tiers. */}
+            <a
+              className="id-link link-underline"
+              href={`https://www.openstreetmap.org/directions?to=${stadium.latitude}%2C${stadium.longitude}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ouvrir l&apos;itinéraire ↗
+            </a>
+          </dd>
+        </div>
+      </dl>
     </section>
   );
 }

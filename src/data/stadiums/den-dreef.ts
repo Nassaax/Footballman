@@ -43,6 +43,7 @@ const stadium: Stadium = {
     train:
       "Louvain est à une vingtaine de minutes de Bruxelles en train. Le plus efficace reste de descendre à la halte de Heverlee, à 6 minutes à pied du stade, plutôt qu'à la gare principale.",
     station: "Heverlee, à 6 minutes à pied — ou Louvain centre, à 10 minutes de bus",
+    stationShort: "Heverlee · 6 min à pied",
     walk: "6 minutes depuis la halte de Heverlee.",
     transit:
       "Depuis la gare de Louvain, comptez une dizaine de minutes de bus. Les arrêts De Lijn les plus proches sont « Leuven Naamsepoort » et « Leuven Redingenhof ».",
@@ -57,7 +58,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.ohl.be") },
   rules: defaultRules(),
-  beforeMatch: { intro: "Louvain possède l'une des plus grandes places de cafés d'Europe : l'avant-match en ville est excellent, puis on rejoint Heverlee.", places: [], timing: v("Prévoir 1 h 30 si vous partez du centre de Louvain.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "Louvain possède l'une des plus grandes places de cafés d'Europe : l'avant-match en ville est excellent, puis on rejoint Heverlee.", places: [], timing: v("Prévoir 1 h 30 si vous partez du centre de Louvain.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 30 depuis le centre de Louvain") },
   afterMatch: { intro: "Retour vers le centre de Louvain, qui reste très animé en soirée grâce à la vie étudiante.", tips: ["Le centre est l'un des meilleurs après-matchs du pays en semaine.", "Trains fréquents vers Bruxelles : vérifier tout de même les derniers départs."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Le club est né de trois clubs à la fois", body: "OH Leuven est le produit d'une fusion en 2002 entre Stade Leuven, Daring Club Leuven et Zwarte Duivels Oud-Heverlee.", source: WIKI, socialReady: true },

@@ -49,6 +49,7 @@ const stadium: Stadium = {
     source: viaSearch("Union Saint-Gilloise — visiter le stade Marien", "https://rusg.brussels/en/marien-stadium/visit-marien-stadium"),
     train: "Bruxelles-Midi est la porte d'entrée, avec une correspondance courte en tram vers Forest.",
     station: "Bruxelles-Midi, puis tram 82 jusqu'à l'arrêt Union",
+    stationShort: "Bruxelles-Midi, puis tram 82",
     transit:
       "Le tram 82 dessert les arrêts « Châtaignes » et « Union », à deux minutes du stade : c'est la liaison la plus directe depuis Bruxelles-Midi et le nord-ouest. Depuis le centre et le nord, les trams 3 et 4 s'arrêtent à Albert, d'où l'on termine à pied. Depuis Uccle et la chaussée d'Alsemberg, le tram 51 s'arrête à Altitude 100.",
     car:
@@ -70,7 +71,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "Le parc Duden avant un match est une des images fortes du football belge : des groupes partout dans l'herbe, puis une montée collective vers les portes.",
     places: [],
-    timing: v("Arriver 1 h 30 avant permet de profiter du parc et d'éviter les files d'une enceinte étroite.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("Arriver 1 h 30 avant permet de profiter du parc et d'éviter les files d'une enceinte étroite.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h 30 avant"),
   },
   afterMatch: {
     intro: "La sortie se fait par des accès étroits vers la chaussée de Bruxelles : c'est lent par construction.",

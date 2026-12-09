@@ -44,6 +44,7 @@ const stadium: Stadium = {
     train:
       "C'est l'un des meilleurs accès ferroviaires du championnat : la gare de Saint-Trond est à environ 5 minutes à pied du stade, avec au moins un train par heure depuis Bruxelles et Gand.",
     station: "Saint-Trond (Sint-Truiden), à environ 5 minutes à pied",
+    stationShort: "Saint-Trond · 5 min à pied",
     walk: "Environ 5 minutes depuis la gare de Saint-Trond.",
     car:
       "Accès autoroutier limbourgeois, mais attention : la Tiensesteenweg est fermée à la circulation de deux heures avant le match jusqu'à une heure après.",
@@ -60,7 +61,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.stvv.com") },
   rules: defaultRules(),
-  beforeMatch: { intro: "Le complexe lui-même offre des services avant le match, ce qui est unique en Belgique. Le centre de Saint-Trond, avec sa grande place, est une alternative.", places: [], timing: v("1 h avant le coup d'envoi suffit grâce aux services intégrés au complexe.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "Le complexe lui-même offre des services avant le match, ce qui est unique en Belgique. Le centre de Saint-Trond, avec sa grande place, est une alternative.", places: [], timing: v("1 h avant le coup d'envoi suffit grâce aux services intégrés au complexe.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h avant") },
   afterMatch: { intro: "Sortie fluide ; le complexe permet de prolonger sur place, ce qui est rare.", tips: ["Vérifier les derniers trains via Landen.", "Le centre de Saint-Trond est à distance de marche raisonnable."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Vous pouvez dormir dans le stade", body: "Stayen intègre un hôtel dans son enceinte : certaines chambres donnent sur la pelouse. C'est unique en Belgique.", source: WIKI, socialReady: true },

@@ -25,6 +25,16 @@ export interface Fact<T> {
   lastVerified?: string;
   /** Précision affichée sous la donnée, ex. « variable selon la rencontre ». */
   note?: string;
+  /**
+   * Forme condensée de la même information vérifiée, pour les emplacements où
+   * l'on dispose d'une ligne et non d'un paragraphe (tuiles de résumé).
+   *
+   * Ce n'est pas une donnée distincte : elle porte la même source et la même
+   * date que `value`, et ne doit rien affirmer de plus. Une réserve qui change
+   * la décision du lecteur — « pas desservie le week-end » — doit survivre au
+   * raccourcissement, sinon il faut renoncer à la forme courte.
+   */
+  short?: string;
 }
 
 /** Fait vérifié, avec source et date. */
@@ -33,8 +43,9 @@ export function v<T>(
   source: Source,
   lastVerified: string,
   note?: string,
+  short?: string,
 ): Fact<T> {
-  return { value, status: "verified", source, lastVerified, note };
+  return { value, status: "verified", source, lastVerified, note, short };
 }
 
 /** Information à confirmer : jamais affichée comme un fait. */

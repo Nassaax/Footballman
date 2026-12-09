@@ -169,6 +169,8 @@ export interface AccessSpec {
   source?: Source;
   train?: string;
   station?: string;
+  /** Forme d'une ligne de `station`, pour la tuile de résumé. */
+  stationShort?: string;
   walk?: string;
   transit?: string;
   car?: string;
@@ -188,7 +190,13 @@ export function buildAccess(spec: AccessSpec): Access {
 
   a.train.summary = set(spec.train);
   a.train.nearestStation = spec.station
-    ? v(spec.station, WIKI, LAST_AUDIT, "Desserte à revérifier sur les horaires SNCB du jour")
+    ? v(
+        spec.station,
+        WIKI,
+        LAST_AUDIT,
+        "Desserte à revérifier sur les horaires SNCB du jour",
+        spec.stationShort,
+      )
     : tbc<string>("Gare la plus proche : à confirmer");
   a.train.walk = set(spec.walk, spec.walk ? "Temps indicatif, hors affluence" : "Temps de marche : à confirmer");
   a.publicTransport.summary = set(spec.transit, spec.transit ? undefined : "Lignes et arrêts : à confirmer auprès de l'opérateur (De Lijn / TEC / STIB-MIVB)");

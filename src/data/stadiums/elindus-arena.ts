@@ -44,6 +44,7 @@ const stadium: Stadium = {
     source: viaSearch("SV Zulte Waregem — Elindus Arena", "https://www.essevee.be/nl/elindus-arena"),
     train: "Waregem est desservie sur l'axe Gand-Courtrai, et la gare est à distance de marche du stade.",
     station: "Waregem, à distance de marche",
+    stationShort: "Waregem, à distance de marche",
     transit: "L'arrêt de bus le plus proche est « Waregem Regenboogstadion », au pied du stade.",
     car: "Accès autoroutier direct, abords dégagés : c'est l'un des stades les plus confortables du championnat en voiture.",
     parking: [
@@ -55,7 +56,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.essevee.be") },
   rules: defaultRules(),
-  beforeMatch: { intro: "Waregem est petite : l'avant-match se fait dans le centre ou aux abords immédiats du stade, sans complication.", places: [], timing: v("1 h avant le coup d'envoi suffit.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "Waregem est petite : l'avant-match se fait dans le centre ou aux abords immédiats du stade, sans complication.", places: [], timing: v("1 h avant le coup d'envoi suffit.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "1 h avant") },
   afterMatch: { intro: "Sortie rapide et retour simple, que ce soit en voiture ou par le train vers Gand et Courtrai.", tips: ["Vérifier les derniers trains vers Gand et Courtrai."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Le stade s'appelle le stade de l'Arc-en-ciel", body: "Regenboogstadion : le nom historique fait référence au quartier et reste largement utilisé malgré le naming commercial.", source: WIKI, socialReady: true },

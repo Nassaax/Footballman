@@ -22,7 +22,7 @@ import { StadiumPhotos } from "@/components/StadiumPhotos";
 import { StadiumHeroMedia } from "@/components/StadiumHeroMedia";
 import { StadiumEssentials } from "@/components/StadiumEssentials";
 import { breadcrumbJsonLd, canonical, stadiumJsonLd, stadiumMetadata } from "@/lib/seo";
-import { formatDate, formatNumber } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 
 export function generateStaticParams() {
   return getStadiums().map((s) => ({ slug: s.slug }));
@@ -114,44 +114,11 @@ export default async function StadiumPage({
 
       <StadiumEssentials stadium={stadium} />
 
-      {/* ---------------------------------------------------------- REPÈRES */}
-      <section className="shell" style={{ paddingBlock: "2.5rem" }}>
-        <dl className="grid-three">
-          {[
-            {
-              label: "Capacité",
-              node: <FactValue fact={stadium.capacity} render={(v) => `${formatNumber(v)} places`} />,
-            },
-            { label: "Ouverture", node: <FactValue fact={stadium.openingYear} /> },
-            {
-              label: "Adresse",
-              node: (
-                <>
-                  <FactValue fact={stadium.address} />
-                  {/* Une adresse affichée se recopie à la main ; un itinéraire
-                      s'ouvre. OpenStreetMap par cohérence avec la carte du
-                      site : pas de clé d'API, pas de traceur tiers. */}
-                  <a
-                    href={`https://www.openstreetmap.org/directions?to=${stadium.latitude}%2C${stadium.longitude}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline"
-                    style={{ display: "inline-block", marginTop: "0.5rem", fontSize: "0.8125rem" }}
-                  >
-                    Ouvrir l&apos;itinéraire ↗
-                  </a>
-                </>
-              ),
-            },
-          ].map((item) => (
-            <div key={item.label} className="card" style={{ padding: "1.25rem" }}>
-              <dt className="eyebrow">{item.label}</dt>
-              <dd style={{ marginTop: "0.5rem", fontSize: "0.9375rem" }}>{item.node}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <p className="lede" style={{ marginTop: "2.5rem" }}>{stadium.description}</p>
+      {/* Capacité, ouverture et adresse vivent désormais dans le bloc
+          « L'essentiel » ci-dessus : même contenu, mêmes sources, un écran
+          de moins avant d'entrer dans le sujet. */}
+      <section className="shell" style={{ paddingBlock: "1.5rem 2.5rem" }}>
+        <p className="lede">{stadium.description}</p>
         <p style={{ marginTop: "1.25rem", color: "var(--color-muted)", maxWidth: "62ch", fontSize: "0.9375rem" }}>
           <strong style={{ color: "var(--color-text)" }}>Architecture. </strong>
           {stadium.architecture}

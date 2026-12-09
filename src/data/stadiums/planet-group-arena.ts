@@ -43,6 +43,7 @@ const stadium: Stadium = {
     source: viaSearch("KAA Gent — navettes et parkings", "https://www.kaagent.be/nl/stadion/pendelbussen"),
     train: "Gand-Saint-Pierre est l'une des gares les mieux reliées du pays ; le stade se trouve au sud, hors du centre.",
     station: "Gand-Saint-Pierre (Gent-Sint-Pieters), puis bus 65 ou 67",
+    stationShort: "Gand-Saint-Pierre, puis bus 65 ou 67",
     transit:
       "Les lignes 65 et 67 relient Gand-Saint-Pierre au stade, avec un arrêt devant l'enceinte ; la ligne 8 dessert également le secteur, et l'arrêt de tram Gent UZ est à une dizaine de minutes à pied. Attention : depuis la refonte des horaires De Lijn début 2024, l'offre régulière ne suffit plus les jours de match — le club affrète ses propres navettes.",
     car: "C'est l'un des stades belges les plus simples d'accès en voiture : il est implanté à proximité immédiate du ring de Gand, via E17 et E40, avec du stationnement payant à proximité.",
@@ -59,7 +60,7 @@ const stadium: Stadium = {
   beforeMatch: {
     intro: "Le stade est hors du centre : l'avant-match se joue soit dans Gand (superbe, mais à 20-30 minutes), soit dans les abords immédiats, plus fonctionnels.",
     places: [],
-    timing: v("Si vous venez pour la ville, prévoyez l'après-midi à Gand et le déplacement 2 h avant le coup d'envoi.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT),
+    timing: v("Si vous venez pour la ville, prévoyez l'après-midi à Gand et le déplacement 2 h avant le coup d'envoi.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "2 h avant le coup d'envoi"),
   },
   afterMatch: {
     intro: "La sortie est rapide côté routier, plus lente côté transports en commun vers Gand-Saint-Pierre.",

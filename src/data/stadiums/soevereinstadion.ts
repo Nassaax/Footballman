@@ -39,6 +39,7 @@ const stadium: Stadium = {
     train:
       "La gare de Lommel est à environ 4 kilomètres du stade : il faut enchaîner avec le bus depuis l'arrêt « Lommel Station ».",
     station: "Lommel, à environ 4 km du stade",
+    stationShort: "Lommel · 4 km du stade",
     car: "La voiture est le moyen d'accès principal, avec des abords dégagés. Adresse à viser : Sportveldenstraat 10.",
     parking: [
       "Parking visiteurs aménagé sur l'ancien terrain B.",
@@ -53,7 +54,7 @@ const stadium: Stadium = {
   }),
   ticketing: { ...defaultTicketing("https://www.lommelsk.com") },
   rules: defaultRules(),
-  beforeMatch: { intro: "L'avant-match est local et discret : quelques cafés, puis le stade.", places: [], timing: v("45 min à 1 h avant le coup d'envoi suffisent.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT) },
+  beforeMatch: { intro: "L'avant-match est local et discret : quelques cafés, puis le stade.", places: [], timing: v("45 min à 1 h avant le coup d'envoi suffisent.", { label: "Observation éditoriale Stadia Belgica", tier: 4 }, LAST_AUDIT, undefined, "45 min à 1 h avant") },
   afterMatch: { intro: "Sortie immédiate ; la contrainte est le retour en transports en commun.", tips: ["Anticiper le retour si vous n'êtes pas motorisé."], exits: tbc<string[]>() },
   anecdotes: [
     { hook: "Un club belge dans un réseau mondial", body: "Lommel SK fait partie d'un groupe international de clubs, ce qui influence son recrutement et son projet sportif. Détails à confirmer auprès du club.", source: WIKI, socialReady: true },

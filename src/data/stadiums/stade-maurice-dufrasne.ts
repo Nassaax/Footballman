@@ -17,6 +17,9 @@ access.train.nearestStation = v(
   MOBILITY,
   LAST_AUDIT,
   "Vérifiez systématiquement les horaires SNCB du jour de votre match",
+  // La réserve prime sur le nom de la halte : sans elle, un supporter du
+  // samedi se présente devant un quai qui ne sert pas.
+  "Halte de Sclessin — pas desservie le week-end",
 );
 access.train.walk = v("Environ 15 minutes depuis la halte de Sclessin.", MOBILITY, LAST_AUDIT);
 
@@ -225,6 +228,8 @@ const stadium: Stadium = {
       "Comptez au minimum 1 h 30 avant le coup d'envoi pour vivre l'avant-match sans courir.",
       { label: "Recommandation éditoriale Stadia Belgica", tier: 4 },
       LAST_AUDIT,
+      undefined,
+      "1 h 30 minimum avant le coup d'envoi",
     ),
   },
   afterMatch: {
